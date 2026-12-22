@@ -1,0 +1,21 @@
+[Unit]
+Description=Glassy Pome kiosk
+After=systemd-user-sessions.service
+ConditionPathExists=/dev/dri/card0
+
+[Service]
+Type=simple
+# Replace with your binary and input the user allowed to open DRM/input devices.
+ExecStart=/usr/local/bin/glassy-pome-app
+# Run on a dedicated VT so no compositor holds DRM master.
+StandardInput=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+Restart=always
+RestartSec=1
+# Usually started as root or with a user in the video and input groups.
+# User=kiosk
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Glassy Pome showcase</title>
+    <style>
+      html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #05060a; }
+      canvas { display: block; width: 100vw; height: 100vh; outline: none; touch-action: none; }
+      #loading {
+        position: fixed; inset: 0; display: grid; place-items: center;
+        color: #c8ccd8; font: 15px/1.4 system-ui, -apple-system, sans-serif;
+        background: #05060a; pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="loading">Loading Glassy Pome…</div>
+    <script type="module">
+      import init from "./pkg/showcase_web.js";
+
+      const loading = document.getElementById("loading");
+      const clearLoading = () => {
+        if (document.querySelector("canvas")) {
+          loading?.remove();
+          observer.disconnect();
+          return true;
+        }
+        return false;
+      };
+      const observer = new MutationObserver(clearLoading);
+
+      init()
+        .then(() => {
+          if (!clearLoading()) observer.observe(document.body, { childList: true, subtree: true });
+        })
+        .catch((e) => {
+          loading.textContent = "Glassy Pome failed to load. Check the browser console (WebGPU required).";
+          console.error("glassy-pome failed to load:", e);
+        });
+    </script>
+  </body>
+</html>
